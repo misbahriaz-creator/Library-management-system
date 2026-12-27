@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookNest | Library Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <a href="#home" class="logo">
+        <i class="fas fa-book-open"></i>
+        BookNest
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#members">Members</a></li>
+        <li><a href="#issue">Issue Book</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#dashboard" class="nav-btn">Get Started</a>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tagline">WELCOME TO BOOKNEST</span>
+
+        <h1>
+            Discover Your Next
+            <span>Favorite Book</span>
+        </h1>
+
+        <p>
+            Manage your library easily. Explore books,
+            manage members, and keep track of every
+            book issued and returned.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#books" class="btn primary-btn">Explore Books</a>
+            <a href="#dashboard" class="btn secondary-btn">View Dashboard</a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+        src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000"
+        alt="Beautiful library with bookshelves">
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="features">
+
+    <div class="feature">
+        <i class="fas fa-book"></i>
+        <h3>Manage Books</h3>
+        <p>Organize your book collection.</p>
+    </div>
+
+    <div class="feature">
+        <i class="fas fa-users"></i>
+        <h3>Manage Members</h3>
+        <p>Keep member records organized.</p>
+    </div>
+
+    <div class="feature">
+        <i class="fas fa-exchange-alt"></i>
+        <h3>Issue & Return</h3>
+        <p>Track every book transaction.</p>
+    </div>
+
+    <div class="feature">
+        <i class="fas fa-chart-line"></i>
+        <h3>Reports</h3>
+        <p>Monitor library activities.</p>
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+<section class="section dashboard" id="dashboard">
+
+    <div class="section-heading">
+        <span>OVERVIEW</span>
+        <h2>Library Dashboard</h2>
+        <p>Everything about your library in one place.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fas fa-book"></i>
+            </div>
+            <p>Total Books</p>
+            <h2 id="totalBooks">3</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <p>Available Books</p>
+            <h2 id="availableBooks">2</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fas fa-hand-holding"></i>
+            </div>
+            <p>Issued Books</p>
+            <h2 id="issuedBooks">1</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fas fa-users"></i>
+            </div>
+            <p>Total Members</p>
+            <h2 id="totalMembers">2</h2>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED BOOKS -->
+<section class="section featured-section">
+
+    <div class="section-heading">
+        <span>OUR COLLECTION</span>
+        <h2>Featured Books</h2>
+        <p>Explore some popular books in our library.</p>
+    </div>
+
+    <div class="featured-grid">
+
+        <div class="featured-card">
+            <img src="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
+                 alt="Clean Code book cover">
+            <h3>Clean Code</h3>
+            <p>Robert C. Martin</p>
+        </div>
+
+        <div class="featured-card">
+            <img src="https://covers.openlibrary.org/b/isbn/9780131103627-L.jpg"
+                 alt="The C Programming Language book cover">
+            <h3>The C Programming Language</h3>
+            <p>Brian Kernighan</p>
+        </div>
+
+        <div class="featured-card">
+            <img src="https://covers.openlibrary.org/b/isbn/9780596007126-L.jpg"
+                 alt="Head First Design Patterns book cover">
+            <h3>Head First Design Patterns</h3>
+            <p>Eric Freeman</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOK MANAGEMENT -->
+<section class="section management-section" id="books">
+
+    <div class="section-heading">
+        <span>BOOK COLLECTION</span>
+        <h2>Book Management</h2>
+        <p>Add, update, search and manage library books.</p>
+    </div>
+
+    <div class="management-box">
+
+        <form id="bookForm" class="data-form">
+
+            <h3 id="bookFormTitle">Add New Book</h3>
+
+            <input type="hidden" id="bookId">
+
+            <div class="form-grid">
+
+                <input type="text" id="bookName"
+                       placeholder="Book Name" required>
+
+                <input type="text" id="author"
+                       placeholder="Author Name" required>
+
+                <input type="text" id="bookCategory"
+                       placeholder="Category" required>
+
+            </div>
+
+            <button type="submit" class="btn primary-btn">
+                <i class="fas fa-plus"></i> Save Book
+            </button>
+
+            <button type="button" id="cancelEdit"
+                    class="btn secondary-btn" hidden>
+                Cancel Edit
+            </button>
+
+        </form>
+
+        <div class="table-header">
+            <h3>All Books</h3>
+            <input type="text" id="searchBook"
+                   placeholder="Search books...">
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookList"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MEMBERS -->
+<section class="section" id="members">
+
+    <div class="section-heading">
+        <span>LIBRARY USERS</span>
+        <h2>Member Management</h2>
+        <p>Manage your library members.</p>
+    </div>
+
+    <div class="management-box">
+
+        <form id="memberForm" class="data-form">
+
+            <h3>Add New Member</h3>
+
+            <input type="hidden" id="memberId">
+
+            <div class="form-grid">
+
+                <input type="text" id="memberName"
+                       placeholder="Member Name" required>
+
+                <input type="email" id="memberEmail"
+                       placeholder="Email Address" required>
+
+                <input type="tel" id="memberPhone"
+                       placeholder="Phone Number" required>
+
+            </div>
+
+            <button type="submit" class="btn primary-btn">
+                <i class="fas fa-user-plus"></i> Save Member
+            </button>
+
+            <button type="button" id="cancelMemberEdit"
+                    class="btn secondary-btn" hidden>
+                Cancel Edit
+            </button>
+
+        </form>
+
+        <h3 class="table-title">Registered Members</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="memberList"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ISSUE BOOK -->
+<section class="section colored-section" id="issue">
+
+    <div class="section-heading">
+        <span>BOOK TRANSACTIONS</span>
+        <h2>Issue & Return Books</h2>
+        <p>Manage borrowing and returning operations.</p>
+    </div>
+
+    <div class="transaction-grid">
+
+        <form id="issueForm" class="transaction-card">
+
+            <div class="transaction-icon">
+                <i class="fas fa-book-reader"></i>
+            </div>
+
+            <h3>Issue a Book</h3>
+
+            <label>Book ID</label>
+            <input type="number" id="issueBookId"
+                   placeholder="Enter Book ID" required>
+
+            <label>Member ID</label>
+            <input type="number" id="issueMemberId"
+                   placeholder="Enter Member ID" required>
+
+            <label>Issue Date</label>
+            <input type="date" id="issueDate" required>
+
+            <button type="submit" class="btn primary-btn">
+                Issue Book
+            </button>
+
+        </form>
+
+
+        <div class="transaction-card">
+
+            <div class="transaction-icon return-icon">
+                <i class="fas fa-undo"></i>
+            </div>
+
+            <h3>Return a Book</h3>
+
+            <label>Issue Record ID</label>
+            <input type="number" id="returnIssueId"
+                   placeholder="Enter Issue ID">
+
+            <button type="button" class="btn primary-btn"
+                    id="returnButton">
+                Return Book
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="management-box issue-records">
+
+        <h3>Issue History</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue ID</th>
+                        <th>Book</th>
+                        <th>Member</th>
+                        <th>Issue Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="issueList"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+
+    <div class="section-heading">
+        <span>BOOK ORGANIZATION</span>
+        <h2>Book Categories</h2>
+        <p>Organize books by their subjects.</p>
+    </div>
+
+    <div class="management-box">
+
+        <form id="categoryForm" class="category-form">
+
+            <input type="text" id="categoryName"
+                   placeholder="Enter new category" required>
+
+            <button class="btn primary-btn" type="submit">
+                Add Category
+            </button>
+
+        </form>
+
+        <div id="categoryList" class="category-list"></div>
+
+    </div>
+
+</section>
+
+
+<!-- REPORTS -->
+<section class="section reports-section" id="reports">
+
+    <div class="section-heading">
+        <span>LIBRARY STATISTICS</span>
+        <h2>Library Reports</h2>
+        <p>View your current library performance.</p>
+    </div>
+
+    <div class="report-card">
+
+        <div>
+            <h3>Collection Summary</h3>
+            <p>Total registered books</p>
+            <h2 id="reportTotal">3</h2>
+        </div>
+
+        <div>
+            <h3>Available Collection</h3>
+            <p>Books ready for borrowing</p>
+            <h2 id="reportAvailable">2</h2>
+        </div>
+
+        <div>
+            <h3>Issued Collection</h3>
+            <p>Books currently borrowed</p>
+            <h2 id="reportIssued">1</h2>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+
+    <h2>Welcome to BookNest</h2>
+
+    <p>
+        Making library management easier,
+        smarter and more organized.
+    </p>
+
+    <a href="mailto:library@example.com" class="btn secondary-btn">
+        Contact Us
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div>
+            <h2><i class="fas fa-book-open"></i> BookNest</h2>
+            <p>Your smart library management solution.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#books">Books</a>
+            <a href="#members">Members</a>
+            <a href="#issue">Transactions</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p><i class="fas fa-envelope"></i> library@example.com</p>
+            <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 BookNest. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
